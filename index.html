@@ -418,7 +418,7 @@
         background: var(--surface);
       }
       .product__media {
-        aspect-ratio: 16 / 10;
+        /* aspect-ratio: 16 / 10; */
         margin-bottom: 2px;
         overflow: hidden;
         border-radius: 12px;
@@ -541,7 +541,7 @@
       }
       .skills-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
         gap: 12px;
       }
       .skill {
@@ -771,6 +771,16 @@
         }
         .products-grid {
           grid-template-columns: 1fr;
+          gap: 14px;
+          background: transparent;
+          border: none;
+          border-radius: 0;
+          overflow: visible;
+        }
+        .product {
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          overflow: hidden;
         }
         .about-grid {
           grid-template-columns: 1fr;
@@ -822,8 +832,30 @@
           grid-template-columns: 1fr;
         }
         .product {
-          padding: 28px 22px;
+          padding: 0;
+          gap: 12px;
           min-height: 0;
+        }
+        .product__media {
+          margin: 0;
+          border-radius: 0;
+          border: none;
+        }
+        .product__top,
+        .product__desc,
+        .product__tags,
+        .product__links {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+        .product__links {
+          padding-bottom: 20px;
+        }
+        .product__title {
+          font-size: 1.15rem;
+        }
+        .product__desc {
+          font-size: 0.92rem;
         }
       }
     </style>
@@ -1252,9 +1284,9 @@
           "p1.desc":
             "Сложная логическая головоломка на Flutter для Web, Windows и Android. Кроссплатформенная сборка из единой кодовой базы с нативной упаковкой под десктоп.",
           "p2.desc":
-            "Нативная iOS-версия головоломки, написанная на Swift и UIKit. Опубликована в App Store с выделенным каналом поддержки.",
+            "Нативная iOS-версия головоломки, переписанная на Swift и UIKit. Опубликована в App Store с выделенным каналом поддержки.",
           "p3.desc":
-            "Интерактивный сторителлинг в вебе. Совмещённые рантайм и редактор для текстовых нарративных игр. Стек Svelte и бек на облачной базе Supabase. ",
+            "Интерактивный сторителлинг в вебе на базе Supabase. Совмещённые рантайм и редактор для текстовых нарративных игр.",
           "p4.desc":
             "Классические крестики-нолики как устанавливаемое PWA на Flutter с плавными анимациями и офлайн-поддержкой.",
           "p5.desc":
