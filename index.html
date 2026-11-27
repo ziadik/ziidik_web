@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-      <style>
+    <style>
       :root {
         --bg: #131312;
         --surface: #1c1c1a;
@@ -416,6 +416,25 @@
       }
       .product:hover {
         background: var(--surface);
+      }
+      .product__media {
+        aspect-ratio: 16 / 10;
+        margin-bottom: 2px;
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        position: relative;
+        background: var(--surface-2);
+      }
+      .product__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.45s ease;
+      }
+      .product:hover .product__media img {
+        transform: scale(1.05);
       }
       .product__top {
         display: flex;
@@ -900,6 +919,9 @@
           <div class="products-grid">
             <!-- 01 -->
             <article class="product">
+              <div class="product__media">
+                <img src="images/colorpoolpuzzle_web.png" alt="COLOR POOL PUZZLE" loading="lazy" decoding="async" />
+              </div>
               <div class="product__top">
                 <h3 class="product__title">Color Pool Puzzle</h3>
                 <span class="product__num">01</span>
@@ -924,6 +946,9 @@
 
             <!-- 02 -->
             <article class="product">
+              <div class="product__media">
+                <img src="images/colorpoolpuzzle.png" alt="COLOR POOL PUZZLE" loading="lazy" decoding="async" />
+              </div>
               <div class="product__top">
                 <h3 class="product__title">Color Pool Puzzle (iOS)</h3>
                 <span class="product__num">02</span>
@@ -947,6 +972,9 @@
 
             <!-- 03 -->
             <article class="product">
+              <div class="product__media">
+                <img src="images/novella-svelte-preview.jpg" alt="Novella Svelte Preview" loading="lazy" decoding="async" />
+              </div>
               <div class="product__top">
                 <h3 class="product__title">Novella Stories &amp; Editor</h3>
                 <span class="product__num">03</span>
@@ -972,6 +1000,9 @@
 
             <!-- 04 -->
             <article class="product">
+              <div class="product__media">
+                <img src="images/tictactoe-preview.jpg" alt="TicTacToe App Preview" loading="lazy" decoding="async" />
+              </div>
               <div class="product__top">
                 <h3 class="product__title">Tic Tac Toe</h3>
                 <span class="product__num">04</span>
@@ -996,6 +1027,9 @@
 
             <!-- 05 -->
             <article class="product">
+              <div class="product__media">
+                <img src="images/northern-cryptograph-preview.jpg" alt="NORTHERN GRAPH" loading="lazy" decoding="async" />
+              </div>
               <div class="product__top">
                 <h3 class="product__title">Northern Graph</h3>
                 <span class="product__num">05</span>
@@ -1060,7 +1094,7 @@
         <div class="container">
           <div class="section-head">
             <span class="section-eyebrow" data-i18n="about.eyebrow">About</span>
-            <h2 class="section-title" data-i18n="about.title">Engineer behind the products</h2>
+            <h2 class="section-title" data-i18n="about.title">Product Engineer</h2>
           </div>
 
           <div class="about-grid">
@@ -1120,7 +1154,6 @@
         </div>
         <div class="footer-bottom">
           <span>© 2026 VARTA_DEV, Dmitry Zyadik.</span>
-          <span data-i18n="footer.right"></span>
         </div>
       </div>
     </footer>
@@ -1175,7 +1208,7 @@
           "chip.backend": "Backend",
           "chip.tools": "Tools",
           "about.eyebrow": "About",
-          "about.title": "Engineer behind the products",
+          "about.title": "Product Engineer",
           "about.p1":
             "I'm a passionate developer specializing in <strong>mobile and web applications</strong>. With expertise in <span class=\"accent-word\">Flutter, PWA development, and cross-platform solutions</span>, I create engaging and performant applications.",
           "about.p2":
@@ -1197,7 +1230,7 @@
           "footer.stack": "Tech Stack",
           "footer.about": "About",
           "footer.support": "Support",
-          "footer.right": "",
+          "footer.right": "Designed in the spirit of Dodo Engineering.",
         },
         ru: {
           "doc.title":
@@ -1219,9 +1252,9 @@
           "p1.desc":
             "Сложная логическая головоломка на Flutter для Web, Windows и Android. Кроссплатформенная сборка из единой кодовой базы с нативной упаковкой под десктоп.",
           "p2.desc":
-            "Нативная iOS-версия головоломки, переписанная на Swift и UIKit. Опубликована в App Store с выделенным каналом поддержки.",
+            "Нативная iOS-версия головоломки, написанная на Swift и UIKit. Опубликована в App Store с выделенным каналом поддержки.",
           "p3.desc":
-            "Интерактивный сторителлинг в вебе на базе Supabase. Совмещённые рантайм и редактор для текстовых нарративных игр.",
+            "Интерактивный сторителлинг в вебе. Совмещённые рантайм и редактор для текстовых нарративных игр. Стек Svelte и бек на облачной базе Supabase. ",
           "p4.desc":
             "Классические крестики-нолики как устанавливаемое PWA на Flutter с плавными анимациями и офлайн-поддержкой.",
           "p5.desc":
@@ -1246,7 +1279,7 @@
           "chip.backend": "Бэкенд",
           "chip.tools": "Инструменты",
           "about.eyebrow": "О себе",
-          "about.title": "Инженер за продуктами",
+          "about.title": "Продуктовый инженер",
           "about.p1":
             "Я увлечённый разработчик, специализирующийся на <strong>мобильных и веб-приложениях</strong>. Обладая экспертизой в <span class=\"accent-word\">Flutter, PWA-разработке и кроссплатформенных решениях</span>, я создаю увлекательные и производительные приложения.",
           "about.p2":
@@ -1268,7 +1301,7 @@
           "footer.stack": "Стек",
           "footer.about": "О себе",
           "footer.support": "Поддержка",
-          "footer.right": "",
+          "footer.right": "Дизайн в духе Dodo Engineering.",
         },
       };
 
