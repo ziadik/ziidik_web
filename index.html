@@ -87,6 +87,7 @@
         align-items: center;
         justify-content: space-between;
         height: 72px;
+        gap: 16px;
       }
       .logo {
         display: inline-flex;
@@ -96,6 +97,7 @@
         font-size: 1rem;
         letter-spacing: 0.02em;
         color: var(--text);
+        white-space: nowrap;
       }
       .logo__dot {
         width: 9px;
@@ -103,6 +105,7 @@
         border-radius: 50%;
         background: var(--accent);
         box-shadow: 0 0 12px rgba(1, 155, 255, 0.7);
+        flex-shrink: 0;
       }
       nav ul {
         display: flex;
@@ -116,6 +119,7 @@
         position: relative;
         transition: color 0.25s ease;
         padding: 4px 0;
+        white-space: nowrap;
       }
       nav a:hover,
       nav a:focus-visible {
@@ -135,6 +139,12 @@
       nav a:focus-visible::after {
         width: 100%;
       }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-left: auto;
+      }
       .header-cta {
         display: inline-flex;
         align-items: center;
@@ -145,13 +155,47 @@
         padding: 10px 18px;
         border: 1px solid var(--border-strong);
         border-radius: var(--radius-pill);
-        transition: background 0.25s ease, border-color 0.25s ease;
+        transition: background 0.25s ease, border-color 0.25s ease,
+          color 0.25s ease;
+        white-space: nowrap;
       }
       .header-cta:hover {
         background: #fff;
         color: #000;
         border-color: #fff;
       }
+
+      /* ---------- Language switcher ---------- */
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .lang-btn {
+        font-family: var(--font);
+        font-size: 0.76rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--text-dim);
+        padding: 6px 12px;
+        border: 0;
+        background: transparent;
+        border-radius: var(--radius-pill);
+        cursor: pointer;
+        transition: color 0.2s ease, background 0.2s ease;
+      }
+      .lang-btn:hover {
+        color: var(--text);
+      }
+      .lang-btn.is-active {
+        background: #fff;
+        color: #000;
+      }
+
       .burger {
         display: none;
         flex-direction: column;
@@ -236,6 +280,7 @@
         background: var(--accent);
         box-shadow: 0 0 10px rgba(1, 155, 255, 0.8);
         animation: pulse 2s ease-in-out infinite;
+        flex-shrink: 0;
       }
       .hero h1 {
         font-size: clamp(2.4rem, 8vw, 5.2rem);
@@ -339,7 +384,7 @@
         margin-top: 12px;
         color: var(--text-dim);
         font-size: 0.95rem;
-        max-width: 200px;
+        max-width: 220px;
       }
 
       /* ---------- Products / Projects ---------- */
@@ -376,6 +421,7 @@
         font-weight: 600;
         color: var(--text-muted);
         letter-spacing: 0.12em;
+        flex-shrink: 0;
       }
       .product__title {
         font-size: 1.3rem;
@@ -405,6 +451,7 @@
         border-radius: var(--radius-pill);
         color: var(--light);
         text-transform: uppercase;
+        white-space: nowrap;
       }
       .product__links {
         display: flex;
@@ -424,6 +471,7 @@
         border-radius: var(--radius-pill);
         transition: background 0.2s ease, color 0.2s ease,
           border-color 0.2s ease;
+        white-space: nowrap;
       }
       .link-pill:hover {
         background: #fff;
@@ -454,6 +502,7 @@
         background: transparent;
         cursor: pointer;
         transition: all 0.2s ease;
+        white-space: nowrap;
       }
       .filter-chip:hover {
         color: var(--text);
@@ -584,6 +633,7 @@
         letter-spacing: 0.1em;
         font-size: 0.74rem;
         font-weight: 600;
+        white-space: nowrap;
       }
       .profile-list .v {
         color: var(--text);
@@ -707,9 +757,8 @@
           grid-column: 1 / -1;
         }
       }
-      @media (max-width: 640px) {
-        nav,
-        .header-cta {
+      @media (max-width: 760px) {
+        nav {
           display: none;
         }
         .burger {
@@ -726,6 +775,11 @@
         nav.is-open ul {
           flex-direction: column;
           gap: 18px;
+        }
+      }
+      @media (max-width: 640px) {
+        .header-cta {
+          display: none;
         }
         .hero__cta {
           flex-direction: column;
@@ -757,15 +811,21 @@
         </a>
         <nav id="nav">
           <ul>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#stack">Tech&nbsp;Stack</a></li>
-            <li><a href="#about">About</a></li>
+            <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="#stack" data-i18n="nav.stack">Tech Stack</a></li>
+            <li><a href="#about" data-i18n="nav.about">About</a></li>
           </ul>
         </nav>
-        <a href="mailto:dmitry.zyadik@gmail.com" class="header-cta">Contact</a>
-        <button class="burger" id="burger" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
+        <div class="header-right">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          </div>
+          <a href="mailto:dmitry.zyadik@gmail.com" class="header-cta" data-i18n="header.contact">Contact</a>
+          <button class="burger" id="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -775,7 +835,7 @@
         <div class="container">
           <span class="hero__eyebrow">
             <span class="pulse"></span>
-            Full-stack Developer
+            <span data-i18n="hero.eyebrow">Full-stack Developer</span>
           </span>
           <h1>
             Dmitry<br />Zyadik<span class="accent">.</span>
@@ -784,7 +844,7 @@
             <span id="typing-text"></span><span class="caret"></span>
           </p>
           <div class="hero__cta">
-            <a href="#projects" class="btn btn--primary">View Projects</a>
+            <a href="#projects" class="btn btn--primary"><span data-i18n="hero.cta1">View Projects</span></a>
             <a href="https://github.com/ziadik" class="btn btn--ghost" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24">
                 <path
@@ -803,19 +863,19 @@
           <div class="stats__grid">
             <div class="stat">
               <div class="stat__num" data-target="5">0<span class="plus">+</span></div>
-              <div class="stat__label">Projects shipped across web, mobile &amp; desktop</div>
+              <div class="stat__label" data-i18n="stat.l1">Projects shipped across web, mobile &amp; desktop</div>
             </div>
             <div class="stat">
               <div class="stat__num" data-target="12">0</div>
-              <div class="stat__label">Technologies in the working stack</div>
+              <div class="stat__label" data-i18n="stat.l2">Technologies in the working stack</div>
             </div>
             <div class="stat">
               <div class="stat__num" data-target="4">0</div>
-              <div class="stat__label">Platforms: Web · iOS · Android · Windows</div>
+              <div class="stat__label" data-i18n="stat.l3">Platforms: Web · iOS · Android · Windows</div>
             </div>
             <div class="stat">
               <div class="stat__num" data-target="3">0</div>
-              <div class="stat__label">Domains: Mobile · Web · Games</div>
+              <div class="stat__label" data-i18n="stat.l4">Domains: Mobile · Web · Games</div>
             </div>
           </div>
         </div>
@@ -825,12 +885,9 @@
       <section id="projects" class="reveal">
         <div class="container">
           <div class="section-head">
-            <span class="section-eyebrow">Our Products</span>
-            <h2 class="section-title">Selected projects</h2>
-            <p class="section-desc">
-              A cross-platform portfolio spanning mobile, web and game
-              development — each shipped and maintained on real infrastructure.
-            </p>
+            <span class="section-eyebrow" data-i18n="proj.eyebrow">Our Products</span>
+            <h2 class="section-title" data-i18n="proj.title">Selected projects</h2>
+            <p class="section-desc" data-i18n="proj.desc">A cross-platform portfolio spanning mobile, web and game development — each shipped and maintained on real infrastructure.</p>
           </div>
 
           <div class="products-grid">
@@ -840,23 +897,19 @@
                 <h3 class="product__title">Color Pool Puzzle</h3>
                 <span class="product__num">01</span>
               </div>
-              <p class="product__desc">
-                A challenging logic puzzle game built with Flutter for Web,
-                Windows and Android. Cross-platform build from a single
-                codebase with native desktop packaging.
-              </p>
+              <p class="product__desc" data-i18n="p1.desc">A challenging logic puzzle game built with Flutter for Web, Windows and Android. Cross-platform build from a single codebase with native desktop packaging.</p>
               <div class="product__tags">
                 <span class="tag">Flutter</span>
-                <span class="tag">Cross-platform</span>
-                <span class="tag">Game</span>
+                <span class="tag" data-i18n="tag.cross">Cross-platform</span>
+                <span class="tag" data-i18n="tag.game">Game</span>
               </div>
               <div class="product__links">
                 <a class="link-pill" href="https://qlutter.ziidik.ru" target="_blank" rel="noopener">
-                  Play Web
+                  <span data-i18n="link.playweb">Play Web</span>
                   <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                 </a>
                 <a class="link-pill" href="https://ziidik.ru/files/Color Pool Puzzle.exe" target="_blank" rel="noopener">
-                  Windows
+                  <span>Windows</span>
                   <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" fill="currentColor"/><rect x="13" y="3" width="8" height="8" fill="currentColor"/><rect x="3" y="13" width="8" height="8" fill="currentColor"/><rect x="13" y="13" width="8" height="8" fill="currentColor"/></svg>
                 </a>
               </div>
@@ -868,23 +921,19 @@
                 <h3 class="product__title">Color Pool Puzzle (iOS)</h3>
                 <span class="product__num">02</span>
               </div>
-              <p class="product__desc">
-                A native iOS edition of the puzzle, rebuilt with Swift and
-                UIKit. Published on the App Store with a dedicated support
-                channel.
-              </p>
+              <p class="product__desc" data-i18n="p2.desc">A native iOS edition of the puzzle, rebuilt with Swift and UIKit. Published on the App Store with a dedicated support channel.</p>
               <div class="product__tags">
                 <span class="tag">iOS</span>
                 <span class="tag">UIKit</span>
-                <span class="tag">Game</span>
+                <span class="tag" data-i18n="tag.game">Game</span>
               </div>
               <div class="product__links">
                 <a class="link-pill" href="https://apps.apple.com/us/app/color-pool-puzzle/id6760399649" target="_blank" rel="noopener">
-                  App Store
+                  <span>App Store</span>
                   <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17.36 3 13.16 4.85 10.11c.92-1.59 2.55-2.6 4.32-2.63 1.35-.03 2.62.91 3.45.91.82 0 2.37-1.12 4-.96.68.03 2.6.27 3.83 2.06-.1.06-2.29 1.33-2.27 3.96.02 3.13 2.74 4.17 2.77 4.18-.02.07-.43 1.48-1.42 2.93zM15.23 4.38c.75-.92 1.26-2.19 1.12-3.47-1.08.04-2.39.72-3.16 1.63-.69.81-1.3 2.1-1.14 3.33 1.21.09 2.44-.61 3.18-1.49z"/></svg>
                 </a>
                 <a class="link-pill" href="https://ziidik.ru/support.html" target="_blank" rel="noopener">
-                  Support
+                  <span data-i18n="link.support">Support</span>
                 </a>
               </div>
             </article>
@@ -895,24 +944,20 @@
                 <h3 class="product__title">Novella Stories &amp; Editor</h3>
                 <span class="product__num">03</span>
               </div>
-              <p class="product__desc">
-                An interactive story experience delivered through the web,
-                backed by Supabase. A combined runtime and editor for
-                text-based narrative games.
-              </p>
+              <p class="product__desc" data-i18n="p3.desc">An interactive story experience delivered through the web, backed by Supabase. A combined runtime and editor for text-based narrative games.</p>
               <div class="product__tags">
                 <span class="tag">Svelte</span>
                 <span class="tag">Supabase</span>
-                <span class="tag">Game</span>
-                <span class="tag">Editor</span>
+                <span class="tag" data-i18n="tag.game">Game</span>
+                <span class="tag" data-i18n="tag.editor">Editor</span>
               </div>
               <div class="product__links">
                 <a class="link-pill" href="https://vartagame.github.io/svelte_novella/" target="_blank" rel="noopener">
-                  Run
+                  <span data-i18n="link.run">Run</span>
                   <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                 </a>
                 <a class="link-pill" href="https://github.com/ziadik/svelte_novella" target="_blank" rel="noopener">
-                  Code
+                  <span data-i18n="link.code">Code</span>
                   <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                 </a>
               </div>
@@ -924,22 +969,19 @@
                 <h3 class="product__title">Tic Tac Toe</h3>
                 <span class="product__num">04</span>
               </div>
-              <p class="product__desc">
-                The classic Tic-Tac-Toe game implemented as an installable PWA
-                with Flutter, featuring smooth animations and offline support.
-              </p>
+              <p class="product__desc" data-i18n="p4.desc">The classic Tic-Tac-Toe game implemented as an installable PWA with Flutter, featuring smooth animations and offline support.</p>
               <div class="product__tags">
                 <span class="tag">PWA</span>
                 <span class="tag">Flutter</span>
-                <span class="tag">Game</span>
+                <span class="tag" data-i18n="tag.game">Game</span>
               </div>
               <div class="product__links">
                 <a class="link-pill" href="https://tictactoe.ziidik.ru" target="_blank" rel="noopener">
-                  Run
+                  <span data-i18n="link.run">Run</span>
                   <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                 </a>
                 <a class="link-pill" href="https://github.com/ziadik/tictactoe" target="_blank" rel="noopener">
-                  Code
+                  <span data-i18n="link.code">Code</span>
                   <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                 </a>
               </div>
@@ -951,23 +993,19 @@
                 <h3 class="product__title">Northern Graph</h3>
                 <span class="product__num">05</span>
               </div>
-              <p class="product__desc">
-                An interactive web catalogue of 700+ traditional ornaments of
-                Western Siberian peoples, with smart SVG auto-centering and
-                zoom. A cultural-heritage tool built in vanilla JS.
-              </p>
+              <p class="product__desc" data-i18n="p5.desc">An interactive web catalogue of 700+ traditional ornaments of Western Siberian peoples, with smart SVG auto-centering and zoom. A cultural-heritage tool built in vanilla JS.</p>
               <div class="product__tags">
                 <span class="tag">Vanilla JS</span>
-                <span class="tag">SVG Parsing</span>
-                <span class="tag">Cultural Heritage</span>
+                <span class="tag" data-i18n="tag.svg">SVG Parsing</span>
+                <span class="tag" data-i18n="tag.heritage">Cultural Heritage</span>
               </div>
               <div class="product__links">
                 <a class="link-pill" href="https://ziadik.github.io/northern-graph" target="_blank" rel="noopener">
-                  Live Demo
+                  <span data-i18n="link.demo">Live Demo</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
                 <a class="link-pill" href="https://github.com/ziadik/northern-graph" target="_blank" rel="noopener">
-                  Code
+                  <span data-i18n="link.code">Code</span>
                   <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                 </a>
               </div>
@@ -980,20 +1018,17 @@
       <section id="stack" class="reveal">
         <div class="container">
           <div class="section-head">
-            <span class="section-eyebrow">Technologies</span>
-            <h2 class="section-title">Our tech stack</h2>
-            <p class="section-desc">
-              The tools behind the products — filter by discipline to see where
-              each one fits.
-            </p>
+            <span class="section-eyebrow" data-i18n="stack.eyebrow">Technologies</span>
+            <h2 class="section-title" data-i18n="stack.title">Our tech stack</h2>
+            <p class="section-desc" data-i18n="stack.desc">The tools behind the products — filter by discipline to see where each one fits.</p>
           </div>
 
           <div class="filter-bar" id="filter-bar">
-            <button class="filter-chip is-active" data-filter="all">All</button>
-            <button class="filter-chip" data-filter="mobile">Mobile</button>
-            <button class="filter-chip" data-filter="web">Web</button>
-            <button class="filter-chip" data-filter="backend">Backend</button>
-            <button class="filter-chip" data-filter="tools">Tools</button>
+            <button class="filter-chip is-active" data-filter="all" data-i18n="chip.all">All</button>
+            <button class="filter-chip" data-filter="mobile" data-i18n="chip.mobile">Mobile</button>
+            <button class="filter-chip" data-filter="web" data-i18n="chip.web">Web</button>
+            <button class="filter-chip" data-filter="backend" data-i18n="chip.backend">Backend</button>
+            <button class="filter-chip" data-filter="tools" data-i18n="chip.tools">Tools</button>
           </div>
 
           <div class="skills-grid" id="skills-grid">
@@ -1017,25 +1052,14 @@
       <section id="about" class="reveal">
         <div class="container">
           <div class="section-head">
-            <span class="section-eyebrow">About</span>
-            <h2 class="section-title">Engineer behind the products</h2>
+            <span class="section-eyebrow" data-i18n="about.eyebrow">About</span>
+            <h2 class="section-title" data-i18n="about.title">Engineer behind the products</h2>
           </div>
 
           <div class="about-grid">
             <div class="about-text">
-              <p>
-                I'm a passionate developer specializing in
-                <strong>mobile and web applications</strong>. With expertise in
-                <span class="accent-word">Flutter, PWA development, and
-                cross-platform solutions</span>, I create engaging and
-                performant applications.
-              </p>
-              <p>
-                My focus is on building intuitive interfaces, optimizing
-                performance, and implementing modern development practices. I
-                enjoy tackling complex challenges and transforming ideas into
-                functional, beautiful applications.
-              </p>
+              <p data-i18n-html="about.p1">I'm a passionate developer specializing in <strong>mobile and web applications</strong>. With expertise in <span class="accent-word">Flutter, PWA development, and cross-platform solutions</span>, I create engaging and performant applications.</p>
+              <p data-i18n-html="about.p2">My focus is on building intuitive interfaces, optimizing performance, and implementing modern development practices. I enjoy tackling complex challenges and transforming ideas into functional, beautiful applications.</p>
             </div>
 
             <aside class="profile-card">
@@ -1043,15 +1067,15 @@
                 <div class="avatar">DZ</div>
                 <div>
                   <div class="profile-card__name">Dmitry Zyadik</div>
-                  <div class="profile-card__role">Full Stack Developer</div>
+                  <div class="profile-card__role" data-i18n="profile.role">Full Stack Developer</div>
                 </div>
               </div>
               <ul class="profile-list">
-                <li><span class="k">Name</span><span class="v">Dmitry Zyadik</span></li>
-                <li><span class="k">Role</span><span class="v">Full Stack Dev</span></li>
-                <li><span class="k">Location</span><span class="v">Digital Void</span></li>
-                <li><span class="k">Focus</span><span class="v">Mobile · Web · Games</span></li>
-                <li><span class="k">Coffee</span><span class="v is-on">100%</span></li>
+                <li><span class="k" data-i18n="profile.k.name">Name</span><span class="v">Dmitry Zyadik</span></li>
+                <li><span class="k" data-i18n="profile.k.role">Role</span><span class="v" data-i18n="profile.v.role">Full Stack Dev</span></li>
+                <li><span class="k" data-i18n="profile.k.location">Location</span><span class="v" data-i18n="profile.v.location">Digital Void</span></li>
+                <li><span class="k" data-i18n="profile.k.focus">Focus</span><span class="v" data-i18n="profile.v.focus">Mobile · Web · Games</span></li>
+                <li><span class="k" data-i18n="profile.k.coffee">Coffee</span><span class="v is-on">100%</span></li>
                 <li><span class="k">Email</span><span class="v">dmitry.zyadik@gmail.com</span></li>
               </ul>
             </aside>
@@ -1068,84 +1092,278 @@
               <span class="logo__dot"></span>
               VARTA_DEV
             </a>
-            <p>
-              Dmitry Zyadik — full-stack developer building mobile, web and game
-              products with Flutter, Svelte and modern web tooling.
-            </p>
+            <p data-i18n="footer.brand">Dmitry Zyadik — full-stack developer building mobile, web and game products with Flutter, Svelte and modern web tooling.</p>
           </div>
           <div class="footer-col">
-            <h4>Navigate</h4>
+            <h4 data-i18n="footer.nav">Navigate</h4>
             <ul>
-              <li><a href="#projects">Projects</a></li>
-              <li><a href="#stack">Tech Stack</a></li>
-              <li><a href="#about">About</a></li>
+              <li><a href="#projects" data-i18n="footer.projects">Projects</a></li>
+              <li><a href="#stack" data-i18n="footer.stack">Tech Stack</a></li>
+              <li><a href="#about" data-i18n="footer.about">About</a></li>
             </ul>
           </div>
           <div class="footer-col">
-            <h4>Connect</h4>
+            <h4 data-i18n="footer.connect">Connect</h4>
             <ul>
               <li><a href="https://github.com/ziadik" target="_blank" rel="noopener">GitHub</a></li>
               <li><a href="mailto:dmitry.zyadik@gmail.com">Email</a></li>
-              <li><a href="https://ziidik.ru/support.html" target="_blank" rel="noopener">Support</a></li>
+              <li><a href="https://ziidik.ru/support.html" target="_blank" rel="noopener" data-i18n="footer.support">Support</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
           <span>© 2026 VARTA_DEV, Dmitry Zyadik.</span>
-          <span></span>
+          <span data-i18n="footer.right"></span>
         </div>
       </div>
     </footer>
 
     <script>
-      /* ---------- Mobile nav ---------- */
+      /* ===== i18n dictionary ===== */
+      const I18N = {
+        en: {
+          "doc.title":
+            "Dmitry Zyadik — Full-stack Dev & Information Systems Reengineering",
+          "nav.projects": "Projects",
+          "nav.stack": "Tech Stack",
+          "nav.about": "About",
+          "header.contact": "Contact",
+          "hero.eyebrow": "Full-stack Developer",
+          "hero.cta1": "View Projects",
+          "stat.l1": "Projects shipped across web, mobile & desktop",
+          "stat.l2": "Technologies in the working stack",
+          "stat.l3": "Platforms: Web · iOS · Android · Windows",
+          "stat.l4": "Domains: Mobile · Web · Games",
+          "proj.eyebrow": "Our Products",
+          "proj.title": "Selected projects",
+          "proj.desc":
+            "A cross-platform portfolio spanning mobile, web and game development — each shipped and maintained on real infrastructure.",
+          "p1.desc":
+            "A challenging logic puzzle game built with Flutter for Web, Windows and Android. Cross-platform build from a single codebase with native desktop packaging.",
+          "p2.desc":
+            "A native iOS edition of the puzzle, rebuilt with Swift and UIKit. Published on the App Store with a dedicated support channel.",
+          "p3.desc":
+            "An interactive story experience delivered through the web, backed by Supabase. A combined runtime and editor for text-based narrative games.",
+          "p4.desc":
+            "The classic Tic-Tac-Toe game implemented as an installable PWA with Flutter, featuring smooth animations and offline support.",
+          "p5.desc":
+            "An interactive web catalogue of 700+ traditional ornaments of Western Siberian peoples, with smart SVG auto-centering and zoom. A cultural-heritage tool built in vanilla JS.",
+          "tag.cross": "Cross-platform",
+          "tag.game": "Game",
+          "tag.editor": "Editor",
+          "tag.svg": "SVG Parsing",
+          "tag.heritage": "Cultural Heritage",
+          "link.playweb": "Play Web",
+          "link.support": "Support",
+          "link.run": "Run",
+          "link.code": "Code",
+          "link.demo": "Live Demo",
+          "stack.eyebrow": "Technologies",
+          "stack.title": "Our tech stack",
+          "stack.desc":
+            "The tools behind the products — filter by discipline to see where each one fits.",
+          "chip.all": "All",
+          "chip.mobile": "Mobile",
+          "chip.web": "Web",
+          "chip.backend": "Backend",
+          "chip.tools": "Tools",
+          "about.eyebrow": "About",
+          "about.title": "Engineer behind the products",
+          "about.p1":
+            "I'm a passionate developer specializing in <strong>mobile and web applications</strong>. With expertise in <span class=\"accent-word\">Flutter, PWA development, and cross-platform solutions</span>, I create engaging and performant applications.",
+          "about.p2":
+            "My focus is on building intuitive interfaces, optimizing performance, and implementing modern development practices. I enjoy tackling complex challenges and transforming ideas into functional, beautiful applications.",
+          "profile.role": "Full Stack Developer",
+          "profile.k.name": "Name",
+          "profile.k.role": "Role",
+          "profile.k.location": "Location",
+          "profile.k.focus": "Focus",
+          "profile.k.coffee": "Coffee",
+          "profile.v.role": "Full Stack Dev",
+          "profile.v.location": "Digital Void",
+          "profile.v.focus": "Mobile · Web · Games",
+          "footer.brand":
+            "Dmitry Zyadik — full-stack developer building mobile, web and game products with Flutter, Svelte and modern web tooling.",
+          "footer.nav": "Navigate",
+          "footer.connect": "Connect",
+          "footer.projects": "Projects",
+          "footer.stack": "Tech Stack",
+          "footer.about": "About",
+          "footer.support": "Support",
+          "footer.right": "",
+        },
+        ru: {
+          "doc.title":
+            "Dmitry Zyadik — Full-stack-разработчик и реинжиниринг информационных систем",
+          "nav.projects": "Проекты",
+          "nav.stack": "Стек",
+          "nav.about": "О себе",
+          "header.contact": "Контакт",
+          "hero.eyebrow": "Full-stack разработчик",
+          "hero.cta1": "Смотреть проекты",
+          "stat.l1": "Проектов выпущено: web, mobile и desktop",
+          "stat.l2": "Технологий в рабочем стеке",
+          "stat.l3": "Платформы: Web · iOS · Android · Windows",
+          "stat.l4": "Направления: Mobile · Web · Игры",
+          "proj.eyebrow": "Наши продукты",
+          "proj.title": "Избранные проекты",
+          "proj.desc":
+            "Кроссплатформенное портфолио: mobile, web и разработка игр — каждый проект выпущен и поддерживается на реальной инфраструктуре.",
+          "p1.desc":
+            "Сложная логическая головоломка на Flutter для Web, Windows и Android. Кроссплатформенная сборка из единой кодовой базы с нативной упаковкой под десктоп.",
+          "p2.desc":
+            "Нативная iOS-версия головоломки, переписанная на Swift и UIKit. Опубликована в App Store с выделенным каналом поддержки.",
+          "p3.desc":
+            "Интерактивный сторителлинг в вебе на базе Supabase. Совмещённые рантайм и редактор для текстовых нарративных игр.",
+          "p4.desc":
+            "Классические крестики-нолики как устанавливаемое PWA на Flutter с плавными анимациями и офлайн-поддержкой.",
+          "p5.desc":
+            "Интерактивный веб-каталог 700+ традиционных орнаментов народов Западной Сибири с умным автоцентрированием и зумом SVG. Инструмент культурного наследия на ванильном JS.",
+          "tag.cross": "Кроссплатформенный",
+          "tag.game": "Игра",
+          "tag.editor": "Редактор",
+          "tag.svg": "Разбор SVG",
+          "tag.heritage": "Культурное наследие",
+          "link.playweb": "Играть (Web)",
+          "link.support": "Поддержка",
+          "link.run": "Запустить",
+          "link.code": "Код",
+          "link.demo": "Демо",
+          "stack.eyebrow": "Технологии",
+          "stack.title": "Наш стек технологий",
+          "stack.desc":
+            "Инструменты, стоящие за продуктами — отфильтруйте по направлению, чтобы увидеть, где каждый из них применяется.",
+          "chip.all": "Все",
+          "chip.mobile": "Мобильная",
+          "chip.web": "Веб",
+          "chip.backend": "Бэкенд",
+          "chip.tools": "Инструменты",
+          "about.eyebrow": "О себе",
+          "about.title": "Инженер за продуктами",
+          "about.p1":
+            "Я увлечённый разработчик, специализирующийся на <strong>мобильных и веб-приложениях</strong>. Обладая экспертизой в <span class=\"accent-word\">Flutter, PWA-разработке и кроссплатформенных решениях</span>, я создаю увлекательные и производительные приложения.",
+          "about.p2":
+            "Мой фокус — создание интуитивных интерфейсов, оптимизация производительности и внедрение современных практик разработки. Мне нравится браться за сложные задачи и превращать идеи в работающие, красивые приложения.",
+          "profile.role": "Full-stack разработчик",
+          "profile.k.name": "Имя",
+          "profile.k.role": "Роль",
+          "profile.k.location": "Локация",
+          "profile.k.focus": "Фокус",
+          "profile.k.coffee": "Кофе",
+          "profile.v.role": "Full-stack разработчик",
+          "profile.v.location": "Цифровая пустота",
+          "profile.v.focus": "Mobile · Web · Игры",
+          "footer.brand":
+            "Dmitry Zyadik — full-stack-разработчик, создающий мобильные, веб- и игровые продукты на Flutter, Svelte и современном веб-инструментарии.",
+          "footer.nav": "Навигация",
+          "footer.connect": "Контакты",
+          "footer.projects": "Проекты",
+          "footer.stack": "Стек",
+          "footer.about": "О себе",
+          "footer.support": "Поддержка",
+          "footer.right": "",
+        },
+      };
+
+      const PHRASES = {
+        en: [
+          "Mobile developer (sometimes)",
+          "Game (try-er) creator",
+          "Flutter expert (user)",
+          "PWA (tolerated)",
+        ],
+        ru: [
+          "Mobile-разработчик (иногда)",
+          "Создатель игр (пробующий)",
+          "Знаток Flutter (пользователь)",
+          "PWA (терпимо)",
+        ],
+      };
+
+      let currentLang = "en";
+      try {
+        const saved = localStorage.getItem("dz_lang");
+        if (saved && I18N[saved]) currentLang = saved;
+      } catch (e) {}
+
+      /* ===== Typing effect ===== */
+      const typingEl = document.getElementById("typing-text");
+      let typing = { pi: 0, ci: 0, deleting: false, speed: 90, timer: null };
+
+      function typeTick() {
+        const cur = PHRASES[currentLang][typing.pi];
+        if (!typing.deleting) {
+          typingEl.textContent = cur.slice(0, typing.ci + 1);
+          typing.ci++;
+          typing.speed = 90;
+          if (typing.ci === cur.length) {
+            typing.deleting = true;
+            typing.speed = 1800;
+          }
+        } else {
+          typingEl.textContent = cur.slice(0, typing.ci - 1);
+          typing.ci--;
+          typing.speed = 40;
+          if (typing.ci === 0) {
+            typing.deleting = false;
+            typing.pi = (typing.pi + 1) % PHRASES[currentLang].length;
+            typing.speed = 400;
+          }
+        }
+        typing.timer = setTimeout(typeTick, typing.speed);
+      }
+
+      function resetTyping() {
+        if (typing.timer) clearTimeout(typing.timer);
+        typing = { pi: 0, ci: 0, deleting: false, speed: 90, timer: null };
+        typingEl.textContent = "";
+        typeTick();
+      }
+
+      /* ===== Apply language ===== */
+      function applyLang(lang) {
+        if (!I18N[lang]) return;
+        currentLang = lang;
+        const d = I18N[lang];
+        document.documentElement.lang = lang;
+        document.title = d["doc.title"];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (d[k] !== undefined) el.textContent = d[k];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const k = el.getAttribute("data-i18n-html");
+          if (d[k] !== undefined) el.innerHTML = d[k];
+        });
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          const on = b.dataset.lang === lang;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        try {
+          localStorage.setItem("dz_lang", lang);
+        } catch (e) {}
+        resetTyping();
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((b) =>
+        b.addEventListener("click", () => applyLang(b.dataset.lang))
+      );
+
+      /* ===== Mobile nav ===== */
       (function () {
         const burger = document.getElementById("burger");
         const nav = document.getElementById("nav");
         if (!burger || !nav) return;
-        burger.addEventListener("click", () => nav.classList.toggle("is-open"));
+        burger.addEventListener("click", () =>
+          nav.classList.toggle("is-open")
+        );
         nav.querySelectorAll("a").forEach((a) =>
           a.addEventListener("click", () => nav.classList.remove("is-open"))
         );
       })();
 
-      /* ---------- Typing effect ---------- */
-      (function () {
-        const el = document.getElementById("typing-text");
-        if (!el) return;
-        const phrases = [
-          "Mobile developer (sometimes)",
-          "Game (try-er) creator",
-          "Flutter expert (user)",
-          "PWA (tolerated)",
-        ];
-        let pi = 0, ci = 0, deleting = false, speed = 90;
-        function tick() {
-          const cur = phrases[pi];
-          if (!deleting) {
-            el.textContent = cur.slice(0, ci + 1);
-            ci++;
-            speed = 90;
-            if (ci === cur.length) {
-              deleting = true;
-              speed = 1800;
-            }
-          } else {
-            el.textContent = cur.slice(0, ci - 1);
-            ci--;
-            speed = 40;
-            if (ci === 0) {
-              deleting = false;
-              pi = (pi + 1) % phrases.length;
-              speed = 400;
-            }
-          }
-          setTimeout(tick, speed);
-        }
-        tick();
-      })();
-
-      /* ---------- Tech stack filter ---------- */
+      /* ===== Tech stack filter ===== */
       (function () {
         const bar = document.getElementById("filter-bar");
         const grid = document.getElementById("skills-grid");
@@ -1165,22 +1383,20 @@
         );
       })();
 
-      /* ---------- Stat counters ---------- */
+      /* ===== Stat counters ===== */
       (function () {
         const nums = document.querySelectorAll(".stat__num");
         if (!nums.length) return;
         const animate = (el) => {
           const target = parseInt(el.dataset.target, 10) || 0;
-          const plus = el.querySelector(".plus");
           const dur = 1200;
           const start = performance.now();
           function step(now) {
             const p = Math.min((now - start) / dur, 1);
             const eased = 1 - Math.pow(1 - p, 3);
             const val = Math.round(target * eased);
-            el.firstChild
-              ? (el.childNodes[0].nodeValue = String(val))
-              : (el.textContent = String(val));
+            if (el.childNodes[0])
+              el.childNodes[0].nodeValue = String(val);
             if (p < 1) requestAnimationFrame(step);
           }
           requestAnimationFrame(step);
@@ -1199,7 +1415,7 @@
         nums.forEach((n) => io.observe(n));
       })();
 
-      /* ---------- Scroll reveal ---------- */
+      /* ===== Scroll reveal ===== */
       (function () {
         const els = document.querySelectorAll(".reveal");
         const io = new IntersectionObserver(
@@ -1215,6 +1431,9 @@
         );
         els.forEach((el) => io.observe(el));
       })();
+
+      /* ===== Init ===== */
+      applyLang(currentLang);
     </script>
   </body>
 </html>
